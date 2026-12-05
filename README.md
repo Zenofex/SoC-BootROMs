@@ -132,7 +132,7 @@ Imported from [wokwi/esp32-roms](https://github.com/wokwi/esp32-roms). Each
 | `hi3535v100.bootrom.bin` | 4 KiB | — | — | — | [Zenofex](https://github.com/Zenofex) |
 | `hi3536dv100.bootrom.bin` | 4 KiB | — | — | — | [Zenofex](https://github.com/Zenofex) |
 | `hi3680.bootrom.bin` | 64 KiB | — | — | — | [kethily-daniel](https://github.com/kethily-daniel) ([#29](https://github.com/Zenofex/SoC-BootROMs/pull/29)) |
-| `hi3798mv300.bootrom.bin` | 64 KiB | `0xFFFF0000` | TV box | BootROM exploit. 4× Cortex-A53 held in AArch32 at reset, so the ROM is 32-bit only. On-chip boot RAM at `0xFFFE0000` is remapped to `0xFFFF0000` once the ROM mapping is cleared. | [Xyzstk](https://github.com/Xyzstk) ([#16](https://github.com/Zenofex/SoC-BootROMs/pull/16)) |
+| `hi3798mv300.bootrom.bin` | 64 KiB | `0xFFFF0000` | TV box | BootROM exploit. 4× Cortex-A53 held in AArch32 at reset, so the ROM is 32-bit only. On-chip boot RAM at `0xFFFE0000` is remapped to `0xFFFF0000` once the ROM mapping is cleared. A [leaked SDK](https://github.com/JasonFreeLab/HiSTBLinuxV100R005C00SPC050) has [reference code](https://github.com/JasonFreeLab/HiSTBLinuxV100R005C00SPC050/blob/master/source/boot/fastboot/common/cmd_boot.c#L89) for switching to AArch64. | [Xyzstk](https://github.com/Xyzstk) ([#16](https://github.com/Zenofex/SoC-BootROMs/pull/16)) |
 | `hi6260.bootrom.bin` | 64 KiB | — | — | — | [kethily-daniel](https://github.com/kethily-daniel) ([#29](https://github.com/Zenofex/SoC-BootROMs/pull/29)) |
 | `kirin659.bootrom.bin` | 64 KiB | — | — | checkm30 / xloader exploits | [kasnria001](https://github.com/kasnria001) ([#40](https://github.com/Zenofex/SoC-BootROMs/pull/40)) |
 | `kirin710a.bootrom.bin` | 64 KiB | — | — | checkm30 / xloader exploits | [kasnria001](https://github.com/kasnria001) ([#40](https://github.com/Zenofex/SoC-BootROMs/pull/40)) |
@@ -145,7 +145,7 @@ Imported from [wokwi/esp32-roms](https://github.com/wokwi/esp32-roms). Each
 
 HDD controller SoCs with two ARM926EJ-S cores in an AMP configuration. Core 1
 runs the bootloader and RTOS; core 0 is used for debug (and, on the 88i9122,
-later reprogrammed to run the RTOS). Both chips were dumped via JTAG. More notes:
+later reprogrammed to run the RTOS). The 88i9122 can (somewhat) boot Linux. Both chips were dumped via JTAG. More notes:
 [rva3/marvell-hdd-reverse-engineering](https://github.com/rva3/marvell-hdd-reverse-engineering).
 
 | File | Size | Base | Contributor |
@@ -171,21 +171,21 @@ later reprogrammed to run the RTOS). Both chips were dumped via JTAG. More notes
 | `mt6765.bootrom.bin` | 128 KiB | — | Phone | — | [R0rt1z2](https://github.com/R0rt1z2) ([#3](https://github.com/Zenofex/SoC-BootROMs/pull/3)) |
 | `mt6768.bootrom.bin` | 128 KiB | — | Phone | — | [R0rt1z2](https://github.com/R0rt1z2) ([#3](https://github.com/Zenofex/SoC-BootROMs/pull/3)) |
 | `mt6771.bootrom.bin` | 128 KiB | — | Unihertz Titan | mtkclient (`brom_MT6771_MT8385_MT8183_MT8666_788`) | [vddCore](https://github.com/vddCore) ([#11](https://github.com/Zenofex/SoC-BootROMs/pull/11)) |
-| `mt6789.bootrom.bin` | 128 KiB | — | — | Carbonara / Heapbait. Re-dumped in [#34](https://github.com/Zenofex/SoC-BootROMs/pull/34) because the original was truncated | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)), [OxB0](https://github.com/OxB0) |
+| `mt6789.bootrom.bin` | 128 KiB | — | — | [Carbonara](https://penumbra.itssho.my/Mediatek/Exploits/Carbonara) / [Heapbait](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/). Re-dumped in [#34](https://github.com/Zenofex/SoC-BootROMs/pull/34) because the original was truncated | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)), [OxB0](https://github.com/OxB0) |
 | `mt6853.bootrom.bin` | 96 KiB | `0x0` | — | [penumbra](https://github.com/shomykohai/penumbra); dumped by milktoast56 | [shomykohai](https://github.com/shomykohai) ([#39](https://github.com/Zenofex/SoC-BootROMs/pull/39)) |
-| `mt6855.bootrom.bin` | 128 KiB | — | — | Carbonara / Heapbait | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
+| `mt6855.bootrom.bin` | 128 KiB | — | — | [Carbonara](https://penumbra.itssho.my/Mediatek/Exploits/Carbonara) / [Heapbait](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/) | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
 | `mt6877.bootrom.bin` | 96 KiB | — | — | — | [milktoast56](https://github.com/milktoast56) ([#33](https://github.com/Zenofex/SoC-BootROMs/pull/33)) |
-| `mt6893.bootrom.bin` | 128 KiB | — | — | Carbonara / Heapbait | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
-| `mt6895.bootrom.bin` | 128 KiB | — | — | Carbonara / Heapbait | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
-| `mt8127.bootrom.bin` | 128 KiB | — | — | Carbonara / Heapbait | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
+| `mt6893.bootrom.bin` | 128 KiB | — | — | [Carbonara](https://penumbra.itssho.my/Mediatek/Exploits/Carbonara) / [Heapbait](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/) | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
+| `mt6895.bootrom.bin` | 128 KiB | — | — | [Carbonara](https://penumbra.itssho.my/Mediatek/Exploits/Carbonara) / [Heapbait](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/) | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
+| `mt8127.bootrom.bin` | 128 KiB | — | — | [Carbonara](https://penumbra.itssho.my/Mediatek/Exploits/Carbonara) / [Heapbait](https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/) | [R0rt1z2](https://github.com/R0rt1z2) ([#22](https://github.com/Zenofex/SoC-BootROMs/pull/22)) |
 | `mt8135.bootrom.bin` | 128 KiB | — | Amazon Fire HD 6 (2014) | Preloader exploit; ROM re-enabled by clearing bit 0 of `SRAMROM_SEC_CTRL`. [Write-up](https://blog.r0rt1z2.com/posts/hacking-2014-tablet) | [R0rt1z2](https://github.com/R0rt1z2) ([#23](https://github.com/Zenofex/SoC-BootROMs/pull/23)) |
 | `mt8163.bootrom.bin` | 128 KiB | — | — | — | [R0rt1z2](https://github.com/R0rt1z2) ([#3](https://github.com/Zenofex/SoC-BootROMs/pull/3)) |
 | `mt8167.bootrom.bin` | 128 KiB | — | — | — | [R0rt1z2](https://github.com/R0rt1z2) ([#3](https://github.com/Zenofex/SoC-BootROMs/pull/3)) |
 | `mt8173.bootrom.bin` | 128 KiB | — | — | — | [R0rt1z2](https://github.com/R0rt1z2) ([#3](https://github.com/Zenofex/SoC-BootROMs/pull/3)) |
 | `mt8186.bootrom.bin` | 128 KiB | — | — | — | [R0rt1z2](https://github.com/R0rt1z2) ([#12](https://github.com/Zenofex/SoC-BootROMs/pull/12)) |
-| `mt8382v.bootrom.bin` | 128 KiB | — | Prestigio MultiPad PMT5008 3G (marking `MT8382V 1421-WAHHTH CTT3P062`) | mtkclient; dumped by [km2/ave4](https://github.com/ave4) | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
-| `mt8735v.bootrom.bin` | 128 KiB | — | Oysters T84Bi 4G (marking `MT8735V 1616-WBAZAPH CEN01007`) | mtkclient; dumped by [km2/ave4](https://github.com/ave4) | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
-| `mt8735w.bootrom.bin` | 128 KiB | — | Digma 1538E 4G (marking `MT8735W 1718-WAHHHH CTTPM369`) | mtkclient; dumped by [km2/ave4](https://github.com/ave4) | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
+| `mt8382v.bootrom.bin` | 128 KiB | — | Prestigio MultiPad PMT5008 3G (marking `MT8382V 1421-WAHHTH CTT3P062`) | mtkclient (Kamakiri2); dumped by [km2/ave4](https://github.com/ave4). HW code `0x6582`, HW ver `0xCA01`, SW ver `0x1`; SBC/SLA/DAA off | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
+| `mt8735v.bootrom.bin` | 128 KiB | — | Oysters T84Bi 4G (marking `MT8735V 1616-WBAZAPH CEN01007`) | mtkclient (Kamakiri2); dumped by [km2/ave4](https://github.com/ave4). Reports as MT6737M: HW code `0x335`, HW ver `0xCB00`, SW ver `0x0`; SBC/SLA/DAA off | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
+| `mt8735w.bootrom.bin` | 128 KiB | — | Digma 1538E 4G (marking `MT8735W 1718-WAHHHH CTTPM369`) | mtkclient (Kamakiri2); dumped by [km2/ave4](https://github.com/ave4). Reports as MT6735/T: HW code `0x321`, HW ver `0xCA00`, SW ver `0x0`; SBC/SLA/DAA off | [arzam16](https://github.com/arzam16) ([#9](https://github.com/Zenofex/SoC-BootROMs/pull/9)) |
 
 **Composite dumps** (BROM + SRAM + DA regions, one folder per physical chip,
 named by its package marking). Each folder has a `README.md` with the device,
@@ -362,7 +362,7 @@ cross-referencing.
 | Qualcomm TME | `sm/sm8845.tme`, `sm/sm8850.tme` |
 | MediaTek | `MT6582V 1421-…/dump-1`, `MT6582V 1609-…/dump-1`, `MT8382V 1521-…/dump-1` |
 | MediaTek | `MT6577A 1330-…/dump-1`, `MT8317ATA 1245-…/dump-1` |
-| MediaTek | `mt6589`, `MT6589WTK 1325-…/dump-1` |
+| MediaTek | `mt6589`, `MT6589WTK 1325-…/dump-1`, and the MT8125 (not in the repo; read from a Lenovo YOGA Tablet 10 via Linux nvmem, see [#38](https://github.com/Zenofex/SoC-BootROMs/issues/38)) |
 
 ## Known caveats
 
