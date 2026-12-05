@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-156-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-157-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -37,7 +37,7 @@ everyone who has sent one in.
 | [Amlogic](#amlogic) | 10 | S905 / S922 TV-box and Car Thing SoCs |
 | [Espressif](#espressif) | 8 | ESP32 family, with symbol files |
 | [HiSilicon](#hisilicon) | 13 | Kirin phone SoCs, Hi35xx camera/NVR SoCs, Hi3798 STB |
-| [Marvell](#marvell) | 4 | HDD controller SoCs, both cores |
+| [Marvell](#marvell) | 5 | HDD controller SoCs (both cores), BG2CD from the original Chromecast |
 | [MediaTek](#mediatek) | 48 | MT65xx–MT68xx phones and tablets, including 7 composite BROM+SRAM+DA dumps |
 | [MegaHunt](#megahunt) | 4 | Secure MCUs (AIR105, MH19xx, MH2101) |
 | [Microsoft](#microsoft) | 2 | Xbox 360 1BL (Loki, Vejle) |
@@ -142,6 +142,14 @@ Imported from [wokwi/esp32-roms](https://github.com/wokwi/esp32-roms). Each
 | `kirin995.bootrom.bin` | 64 KiB | — | — | checkm30 / xloader exploits | [kasnria001](https://github.com/kasnria001) ([#40](https://github.com/Zenofex/SoC-BootROMs/pull/40)) |
 
 ### Marvell
+
+**Media SoCs**
+
+| File | Size | Base | Source device | Method / notes | Contributor |
+|---|---|---|---|---|---|
+| `bg2cd.bootrom.bin` | 32 KiB | `0xFF800000` | Google Chromecast (1st gen) | BG2CD / DE3005 ("Armada 1500 Mini", now Synaptics), single Cortex-A9; also used in the Steam Link. Read via `/dev/mem` on a rooted unit. The 64 KiB mapping mirrors the 32 KiB ROM; this file is one copy. Possibly also dumped by Sebastian Hesselbarth (2013), with an identical result | [tchebb](https://github.com/tchebb) ([#57](https://github.com/Zenofex/SoC-BootROMs/pull/57)) |
+
+**HDD controllers**
 
 HDD controller SoCs with two ARM926EJ-S cores in an AMP configuration. Core 1
 runs the bootloader and RTOS; core 0 is used for debug (and, on the 88i9122,
