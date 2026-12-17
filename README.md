@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-158-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-162-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -42,9 +42,9 @@ everyone who has sent one in.
 | [MegaHunt](#megahunt) | 4 | Secure MCUs (AIR105, MH19xx, MH2101) |
 | [Microsoft](#microsoft) | 2 | Xbox 360 1BL (Loki, Vejle) |
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
-| [Qualcomm](#qualcomm) | 48 | MSM, APQ, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
+| [Qualcomm](#qualcomm) | 50 | MSM, APQ, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
-| [Samsung](#samsung) | 10 | Exynos 4210 through Exynos 990 |
+| [Samsung](#samsung) | 12 | Exynos 4210 through Exynos 990, plus an eMMC controller ROM |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
 | [Sony](#sony) | 2 | RB1 TV platform standby core (MIPS) |
 | [Allwinner (sunxi)](#allwinner-sunxi) | 1 | S3 |
@@ -282,10 +282,16 @@ where available) and the top level for everything else.
 
 **`sm/`** (contributed by [LittlenineEnnea](https://github.com/LittlenineEnnea)
 in [#48](https://github.com/Zenofex/SoC-BootROMs/pull/48),
-[#49](https://github.com/Zenofex/SoC-BootROMs/pull/49) and
-[#52](https://github.com/Zenofex/SoC-BootROMs/pull/52)). Per the contributor,
-chips up to and including SM8350 (no TME) were dumped via exploits; later chips
-were dumped over JTAG on Qualcomm reference hardware (QRD/MTP).
+[#49](https://github.com/Zenofex/SoC-BootROMs/pull/49),
+[#52](https://github.com/Zenofex/SoC-BootROMs/pull/52) and
+[#63](https://github.com/Zenofex/SoC-BootROMs/pull/63)). Per the contributor,
+chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
+`0x300000`; TME base is `0x20200000`.
+
+> [!IMPORTANT]
+> **SM8450 and every newer chip with a TME were dumped over JTAG** on Qualcomm
+> reference hardware (QRD/MTP), **not with an exploit**. There is no exploit to
+> share, so please don't ask or email the contributor about one.
 
 | Chip | PBL | TME | Notes |
 |---|---|---|---|
@@ -297,6 +303,7 @@ were dumped over JTAG on Qualcomm reference hardware (QRD/MTP).
 | SM8150 | `sm8150.bootrom.bin` | — | |
 | SM8250 | `sm8250.bootrom.bin` | — | |
 | SM8350 | `sm8350.bootrom.bin` | — | |
+| SM8450 | `sm8450.bootrom.bin` | `sm8450.tme.bootrom.bin` | Snapdragon 8 Gen 1 |
 | SM8550 | `sm8550.bootrom.bin` | `sm8550.tme.bootrom.bin` | TME image is 128 KiB; the rest are 240 KiB |
 | SM8635 | `sm8635.bootrom.bin` | `sm8635.tme.bootrom.bin` | |
 | SM8650 | `sm8650.bootrom.bin`, `sm8650.bootrom.es2.bin` | `sm8650.tme.bootrom.bin` | `es2` is from engineering-sample (ES2) silicon |
@@ -313,9 +320,12 @@ were dumped over JTAG on Qualcomm reference hardware (QRD/MTP).
 
 ### Samsung
 
+**Exynos**
+
 | File | Size | Base | Source device | Method / notes | Contributor |
 |---|---|---|---|---|---|
 | `exynos4210.bootrom.bin` | 64 KiB | `0x0` | Samsung Galaxy S II (GT-I9100) | — | [RoUt204](https://github.com/RoUt204) ([#47](https://github.com/Zenofex/SoC-BootROMs/pull/47)) |
+| `exynos7570.bootrom.bin` | 128 KiB | — | Galaxy J4 (`j4lte`) | — | [predefine](https://github.com/predefine) ([#61](https://github.com/Zenofex/SoC-BootROMs/pull/61)) |
 | `exynos7870.bootrom.bin` | 128 KiB | — | — | BootROM USB-stack vulnerabilities | [not-slsi](https://github.com/not-slsi) ([#28](https://github.com/Zenofex/SoC-BootROMs/pull/28)) |
 | `exynos7885.bootrom.bin` | 128 KiB | — | — | BootROM USB-stack vulnerabilities | [not-slsi](https://github.com/not-slsi) ([#28](https://github.com/Zenofex/SoC-BootROMs/pull/28)) |
 | `exynos850.bootrom.bin` | 128 KiB | — | — | BootROM USB-stack vulnerabilities | [not-slsi](https://github.com/not-slsi) ([#28](https://github.com/Zenofex/SoC-BootROMs/pull/28)) |
@@ -325,6 +335,15 @@ were dumped over JTAG on Qualcomm reference hardware (QRD/MTP).
 | `exynos9820.bootrom.bin` | 128 KiB | — | Galaxy S10 5G | — | [Creeeeger](https://github.com/Creeeeger) ([#24](https://github.com/Zenofex/SoC-BootROMs/pull/24)) |
 | `exynos9840.bootrom.bin` | 128 KiB | — | — | — | [henr1kas](https://github.com/henr1kas) ([#31](https://github.com/Zenofex/SoC-BootROMs/pull/31)) |
 | `exynos990.bootrom.bin` | 128 KiB | — | — | BootROM exploit | [halal-beef](https://github.com/halal-beef) ([#19](https://github.com/Zenofex/SoC-BootROMs/pull/19)) |
+
+**eMMC controller**
+
+The ROM of the Cortex-M7 controller inside Samsung eMMC packages, not an
+application SoC.
+
+| File | Size | Base | Source parts | Method / notes | Contributor |
+|---|---|---|---|---|---|
+| `vct0.bootrom.bin` | 64 KiB | `0x60000000` | KMQD60013M-B318, KMFN60012M-B214 | "VCT0" controller. Read with a vendor RAM-read command while the controller was in its boot mode, using commands from i9300_emmc_toolbox | [RoUt204](https://github.com/RoUt204) ([#62](https://github.com/Zenofex/SoC-BootROMs/pull/62)) |
 
 ### Socionext
 
