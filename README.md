@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-163-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-164-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -42,7 +42,7 @@ everyone who has sent one in.
 | [MegaHunt](#megahunt) | 4 | Secure MCUs (AIR105, MH19xx, MH2101) |
 | [Microsoft](#microsoft) | 2 | Xbox 360 1BL (Loki, Vejle) |
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
-| [Qualcomm](#qualcomm) | 50 | MSM, APQ, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
+| [Qualcomm](#qualcomm) | 51 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
 | [Samsung](#samsung) | 13 | Exynos 4210 through Exynos 990, plus two eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
@@ -251,6 +251,7 @@ where available) and the top level for everything else.
 | File | Size | Base | Source device | Method / notes | Contributor |
 |---|---|---|---|---|---|
 | `apq8084.bootrom.bin` | 128 KiB | `0xFC010000` | Motorola Droid Turbo | Snapdragon 805. EDL mode with a PBL signature-length bug, plus an LG G3 Cat 6 programmer modified to read the PBL instead of eMMC. Contributor notes Motorola signed its SBL1 with RSA exponent e=3 | [RoUt204](https://github.com/RoUt204) ([#59](https://github.com/Zenofex/SoC-BootROMs/pull/59)) |
+| `mdm9607.bootrom.bin` | 66 KiB | `0x00100000` | Quectel EC25-E LTE module | MDM9607 modem PBL. [CVE-2026-25262](https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html) in the Sahara EDL protocol; see the [Black Hat Asia 2026 talk](https://i.blackhat.com/Asia-26/Presentations/BHAS26-Kozlov-Anufrienko-Qualcom-REV01.pdf) | [Cr4sh](https://github.com/Cr4sh) ([#67](https://github.com/Zenofex/SoC-BootROMs/pull/67)) |
 | `qcs6490.bootrom.bin` | 240 KiB | `0x00300000` | — | Dragonwing QCS6490 PBL | [Daniel224455](https://github.com/Daniel224455) ([#25](https://github.com/Zenofex/SoC-BootROMs/pull/25)) |
 | `qm215.bootrom.bin` | 98226 B | `0x00100000` | — | Snapdragon 215, a cut-down MSM8917 | [5E7EN](https://github.com/5E7EN) ([#46](https://github.com/Zenofex/SoC-BootROMs/pull/46)) |
 | `qsc6270.bootrom.bin` | 64 KiB | `0xFFFF0000` | Samsung I5800 (baseband) | — | [RoUt204](https://github.com/RoUt204) ([#54](https://github.com/Zenofex/SoC-BootROMs/pull/54)) |
@@ -258,7 +259,6 @@ where available) and the top level for everything else.
 | `sdm439.bootrom.bin` | 98226 B | `0x00100000` | Xiaomi Redmi 7A | — | [RoUt204](https://github.com/RoUt204) ([#47](https://github.com/Zenofex/SoC-BootROMs/pull/47)) |
 | `sdm845.bootrom.bin` | 240 KiB | `0x00300000` | — | Snapdragon 845. Unsigned code execution via CVE-2021-30327 | [Daniel224455](https://github.com/Daniel224455) ([#32](https://github.com/Zenofex/SoC-BootROMs/pull/32)) |
 | `sdm850.bootrom.bin` | 240 KiB | — | — | SDM845 Windows-on-ARM variant | [LittlenineEnnea](https://github.com/LittlenineEnnea) ([#52](https://github.com/Zenofex/SoC-BootROMs/pull/52)) |
-| `mdm9607.bootrom.bin` | 67 KiB | `0x00100000` | Quectel EC25-E | [CVE-2026-25262](https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html) | [Dmytro Oleksiuk](https://github.com/Cr4sh) |
 
 **`msm/`**
 
