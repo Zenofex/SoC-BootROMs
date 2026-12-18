@@ -258,6 +258,7 @@ where available) and the top level for everything else.
 | `sdm439.bootrom.bin` | 98226 B | `0x00100000` | Xiaomi Redmi 7A | — | [RoUt204](https://github.com/RoUt204) ([#47](https://github.com/Zenofex/SoC-BootROMs/pull/47)) |
 | `sdm845.bootrom.bin` | 240 KiB | `0x00300000` | — | Snapdragon 845. Unsigned code execution via CVE-2021-30327 | [Daniel224455](https://github.com/Daniel224455) ([#32](https://github.com/Zenofex/SoC-BootROMs/pull/32)) |
 | `sdm850.bootrom.bin` | 240 KiB | — | — | SDM845 Windows-on-ARM variant | [LittlenineEnnea](https://github.com/LittlenineEnnea) ([#52](https://github.com/Zenofex/SoC-BootROMs/pull/52)) |
+| `mdm9607.bootrom.bin` | 67 KiB | `0x00100000` | Quectel EC25-E | [CVE-2026-25262](https://docs.qualcomm.com/securitybulletin/may-2026-bulletin.html) | [Dmytro Oleksiuk](https://github.com/Cr4sh) |
 
 **`msm/`**
 
