@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-164-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-168-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -44,7 +44,7 @@ everyone who has sent one in.
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
 | [Qualcomm](#qualcomm) | 51 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
-| [Samsung](#samsung) | 13 | Exynos 4210 through Exynos 990, plus two eMMC controller ROMs |
+| [Samsung](#samsung) | 17 | Exynos 4210 through Exynos 990, plus six eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
 | [Sony](#sony) | 2 | RB1 TV platform standby core (MIPS) |
 | [Allwinner (sunxi)](#allwinner-sunxi) | 1 | S3 |
@@ -340,12 +340,17 @@ chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
 **eMMC controllers**
 
 ROMs of the Arm Cortex-M controllers inside Samsung eMMC packages, not
-application SoCs. Both were read with commands from i9300_emmc_toolbox.
+application SoCs. All were read with a vendor RAM-read command from
+i9300_emmc_toolbox. The two VPX0 files are different ROM revisions, not re-dumps.
 
 | File | Size | Base | Source parts | Method / notes | Contributor |
 |---|---|---|---|---|---|
-| `vct0.bootrom.bin` | 64 KiB | `0x60000000` | KMQD60013M-B318, KMFN60012M-B214 | "VCT0" controller (Cortex-M7). Read with a vendor RAM-read command while the controller was in its boot mode, using commands from i9300_emmc_toolbox | [RoUt204](https://github.com/RoUt204) ([#62](https://github.com/Zenofex/SoC-BootROMs/pull/62)) |
-| `vpx0.bootrom.bin` | 64 KiB | `0x00000000` | KMQ820013M-B419 | "VPX0" controller. Read with a vendor RAM-read command | [RoUt204](https://github.com/RoUt204) ([#65](https://github.com/Zenofex/SoC-BootROMs/pull/65)) |
+| `vct0.bootrom.bin` | 64 KiB | `0x60000000` | KMQD60013M-B318, KMFN60012M-B214 | "VCT0" controller (Cortex-M7), read while in its boot mode | [RoUt204](https://github.com/RoUt204) ([#62](https://github.com/Zenofex/SoC-BootROMs/pull/62)) |
+| `vhx1.bootrom.bin` | 64 KiB | `0x00000000` | KMK7U000VM-B309 | "VHX1" controller | [RoUt204](https://github.com/RoUt204) ([#69](https://github.com/Zenofex/SoC-BootROMs/pull/69)) |
+| `vmx0.bootrom.bin` | 64 KiB | `0x00000000` | KMN5W000ZM-B207 | "VMX0" controller | [RoUt204](https://github.com/RoUt204) ([#69](https://github.com/Zenofex/SoC-BootROMs/pull/69)) |
+| `vnc0.bootrom.bin` | 64 KiB | `0x00000000` | KMQ310013M-B419 | "VNC0" controller | [RoUt204](https://github.com/RoUt204) ([#69](https://github.com/Zenofex/SoC-BootROMs/pull/69)) |
+| `vpx0.newrevision.bootrom.bin` | 64 KiB | `0x00000000` | KMQ820013M-B419 | "VPX0" controller, newer ROM revision (renamed from vpx0.bootrom.bin in #69) | [RoUt204](https://github.com/RoUt204) ([#65](https://github.com/Zenofex/SoC-BootROMs/pull/65)) |
+| `vpx0.oldrevision.bootrom.bin` | 64 KiB | `0x00000000` | KMK5X000VM-B314 | "VPX0" controller, older 2012–2013 ROM revision | [RoUt204](https://github.com/RoUt204) ([#69](https://github.com/Zenofex/SoC-BootROMs/pull/69)) |
 
 ### Socionext
 
