@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-168-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-170-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -42,7 +42,7 @@ everyone who has sent one in.
 | [MegaHunt](#megahunt) | 4 | Secure MCUs (AIR105, MH19xx, MH2101) |
 | [Microsoft](#microsoft) | 2 | Xbox 360 1BL (Loki, Vejle) |
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
-| [Qualcomm](#qualcomm) | 51 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
+| [Qualcomm](#qualcomm) | 53 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
 | [Samsung](#samsung) | 17 | Exynos 4210 through Exynos 990, plus six eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
@@ -284,8 +284,9 @@ where available) and the top level for everything else.
 **`sm/`** (contributed by [LittlenineEnnea](https://github.com/LittlenineEnnea)
 in [#48](https://github.com/Zenofex/SoC-BootROMs/pull/48),
 [#49](https://github.com/Zenofex/SoC-BootROMs/pull/49),
-[#52](https://github.com/Zenofex/SoC-BootROMs/pull/52) and
-[#63](https://github.com/Zenofex/SoC-BootROMs/pull/63)). Per the contributor,
+[#52](https://github.com/Zenofex/SoC-BootROMs/pull/52),
+[#63](https://github.com/Zenofex/SoC-BootROMs/pull/63) and
+[#71](https://github.com/Zenofex/SoC-BootROMs/pull/71)). Per the contributor,
 chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
 `0x300000`; TME base is `0x20200000`.
 
@@ -308,6 +309,7 @@ chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
 | SM8550 | `sm8550.bootrom.bin` | `sm8550.tme.bootrom.bin` | TME image is 128 KiB; the rest are 240 KiB |
 | SM8635 | `sm8635.bootrom.bin` | `sm8635.tme.bootrom.bin` | |
 | SM8650 | `sm8650.bootrom.bin`, `sm8650.bootrom.es2.bin` | `sm8650.tme.bootrom.bin` | `es2` is from engineering-sample (ES2) silicon |
+| SM8735 | `sm8735.bootrom.bin` | `sm8735.tme.bootrom.bin` | Snapdragon 8s Gen 4 |
 | SM8845 | `sm8845.bootrom.bin` | `sm8845.tme.bootrom.bin` | Identical to SM8850 |
 | SM8850 | `sm8850.bootrom.bin` | `sm8850.tme.bootrom.bin` | Identical to SM8845 |
 | SM8975 | `sm8975.bootrom.bin` | `sm8975.tme.bootrom.bin` | |
