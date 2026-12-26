@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-170-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-171-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -44,7 +44,7 @@ everyone who has sent one in.
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
 | [Qualcomm](#qualcomm) | 53 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
-| [Samsung](#samsung) | 17 | Exynos 4210 through Exynos 990, plus six eMMC controller ROMs |
+| [Samsung](#samsung) | 18 | Exynos 4210 through Exynos 2200, plus six eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
 | [Sony](#sony) | 2 | RB1 TV platform standby core (MIPS) |
 | [Allwinner (sunxi)](#allwinner-sunxi) | 1 | S3 |
@@ -338,6 +338,7 @@ chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
 | `exynos9820.bootrom.bin` | 128 KiB | — | Galaxy S10 5G | — | [Creeeeger](https://github.com/Creeeeger) ([#24](https://github.com/Zenofex/SoC-BootROMs/pull/24)) |
 | `exynos9840.bootrom.bin` | 128 KiB | — | — | — | [henr1kas](https://github.com/henr1kas) ([#31](https://github.com/Zenofex/SoC-BootROMs/pull/31)) |
 | `exynos990.bootrom.bin` | 128 KiB | — | — | BootROM exploit | [halal-beef](https://github.com/halal-beef) ([#19](https://github.com/Zenofex/SoC-BootROMs/pull/19)) |
+| `exynos9925.bootrom.bin` | 128 KiB | `0x00000000` | Galaxy S22 | Exynos 2200. iROM runs on the StrongSOC security coprocessor (Cortex-M35P, Thumb), not the AP, so the image starts with a Cortex-M vector table. Dumped with [houston](https://github.com/halal-beef/houston-pub) (CVE-2024-56426), with help from [LittlenineEnnea](https://github.com/LittlenineEnnea) | [Daniel224455](https://github.com/Daniel224455) ([#73](https://github.com/Zenofex/SoC-BootROMs/pull/73)) |
 
 **eMMC controllers**
 
