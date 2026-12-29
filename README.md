@@ -97,15 +97,15 @@ submission and any discussion.
 | File | Size | Base | Source device | Method / notes | Contributor |
 |---|---|---|---|---|---|
 | `amlogic.s905d.bootrom.bin` | 64 KiB | `0xD9040000` | Phicomm N1 | GXL family; dumped with Raxone payloads | [nuu987](https://github.com/nuu987) ([#37](https://github.com/Zenofex/SoC-BootROMs/pull/37)) |
-| `amlogic.s905d2.bootrom.bin` | 64 KiB | — | Spotify Car Thing (superbird) | — | [frederic](https://github.com/frederic) ([#1](https://github.com/Zenofex/SoC-BootROMs/pull/1)) |
-| `amlogic.s905d3.bootrom.bin` | 64 KiB | — | — | — | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
-| `amlogic.s905d3g.bootrom.bin` | 64 KiB | — | — | — | [Zenofex](https://github.com/Zenofex) |
-| `amlogic.s905x.bin` | 64 KiB | — | Xiaomi Mi Box 3 (MDZ-16-AB) | See [amlogic-usbdl#2](https://github.com/frederic/amlogic-usbdl/issues/2) | [PinkyAcorn](https://github.com/PinkyAcorn) ([#8](https://github.com/Zenofex/SoC-BootROMs/pull/8)) |
-| `amlogic.s905x2.bootrom.bin` | 64 KiB | — | — | — | [Zenofex](https://github.com/Zenofex) |
-| `amlogic.s905x3.bootrom.bin` | 64 KiB | — | — | — | [Zenofex](https://github.com/Zenofex) |
-| `amlogic.s905z.bootrom.bin` | 64 KiB | — | — | S905X variant | [Pro-me3us](https://github.com/Pro-me3us) ([#7](https://github.com/Zenofex/SoC-BootROMs/pull/7)) |
-| `amlogic.s922x.rev_C.bootrom.bin` | 64 KiB | — | — | Silicon revision C | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
-| `amlogic.s922z.rev_B.bootrom.bin` | 64 KiB | — | — | Silicon revision B | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
+| `amlogic.s905d2.bootrom.bin` | 64 KiB | `0xFFFF0000` | Spotify Car Thing (superbird) | — | [frederic](https://github.com/frederic) ([#1](https://github.com/Zenofex/SoC-BootROMs/pull/1)) |
+| `amlogic.s905d3.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | — | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
+| `amlogic.s905d3g.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | — | [Zenofex](https://github.com/Zenofex) |
+| `amlogic.s905x.bin` | 64 KiB | `0xD9040000` | Xiaomi Mi Box 3 (MDZ-16-AB) | See [amlogic-usbdl#2](https://github.com/frederic/amlogic-usbdl/issues/2) | [PinkyAcorn](https://github.com/PinkyAcorn) ([#8](https://github.com/Zenofex/SoC-BootROMs/pull/8)) |
+| `amlogic.s905x2.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | — | [Zenofex](https://github.com/Zenofex) |
+| `amlogic.s905x3.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | — | [Zenofex](https://github.com/Zenofex) |
+| `amlogic.s905z.bootrom.bin` | 64 KiB | `0xD9040000` | — | S905X variant | [Pro-me3us](https://github.com/Pro-me3us) ([#7](https://github.com/Zenofex/SoC-BootROMs/pull/7)) |
+| `amlogic.s922x.rev_C.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | Silicon revision C | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
+| `amlogic.s922z.rev_B.bootrom.bin` | 64 KiB | `0xFFFF0000` | — | Silicon revision B | [Pro-me3us](https://github.com/Pro-me3us) ([#6](https://github.com/Zenofex/SoC-BootROMs/pull/6)) |
 
 ### Espressif
 
