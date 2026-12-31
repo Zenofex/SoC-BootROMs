@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-172-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-173-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -44,7 +44,7 @@ everyone who has sent one in.
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
 | [Qualcomm](#qualcomm) | 54 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs and an MDM9607 Hexagon modem ROM |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
-| [Samsung](#samsung) | 18 | Exynos 4210 through Exynos 2200, plus six eMMC controller ROMs |
+| [Samsung](#samsung) | 19 | Exynos 4210 through Exynos 2200, plus six eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
 | [Sony](#sony) | 2 | RB1 TV platform standby core (MIPS) |
 | [Allwinner (sunxi)](#allwinner-sunxi) | 1 | S3 |
@@ -333,6 +333,7 @@ chips up to and including SM8350 (no TME) were dumped via exploits. PBL base is
 | File | Size | Base | Source device | Method / notes | Contributor |
 |---|---|---|---|---|---|
 | `exynos4210.bootrom.bin` | 64 KiB | `0x0` | Samsung Galaxy S II (GT-I9100) | — | [RoUt204](https://github.com/RoUt204) ([#47](https://github.com/Zenofex/SoC-BootROMs/pull/47)) |
+| `exynos5433.bootrom.bin` | 128 KiB | `0x0` | Galaxy Note 4 (SM-N910C) | Dumped through a BL31 bug that allows arbitrary reads via an SMC call. The last part of the image is high-entropy data (likely crypto tables or key material), not padding | [henr1kas](https://github.com/henr1kas) ([#78](https://github.com/Zenofex/SoC-BootROMs/pull/78)) |
 | `exynos7570.bootrom.bin` | 128 KiB | — | Galaxy J4 (`j4lte`) | — | [predefine](https://github.com/predefine) ([#61](https://github.com/Zenofex/SoC-BootROMs/pull/61)) |
 | `exynos7870.bootrom.bin` | 128 KiB | — | — | BootROM USB-stack vulnerabilities | [not-slsi](https://github.com/not-slsi) ([#28](https://github.com/Zenofex/SoC-BootROMs/pull/28)) |
 | `exynos7885.bootrom.bin` | 128 KiB | — | — | BootROM USB-stack vulnerabilities | [not-slsi](https://github.com/not-slsi) ([#28](https://github.com/Zenofex/SoC-BootROMs/pull/28)) |
