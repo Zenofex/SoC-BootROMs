@@ -4,7 +4,7 @@
 
 **A community archive of BootROM (mask ROM) dumps from SoCs, MCUs and console silicon.**
 
-[![BootROM images](https://img.shields.io/badge/BootROM_images-173-2ea44f?style=for-the-badge)](#catalog)
+[![BootROM images](https://img.shields.io/badge/BootROM_images-174-2ea44f?style=for-the-badge)](#catalog)
 [![Vendors](https://img.shields.io/badge/vendors-15-blue?style=for-the-badge)](#at-a-glance)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](#contributing)
 
@@ -42,7 +42,7 @@ everyone who has sent one in.
 | [MegaHunt](#megahunt) | 4 | Secure MCUs (AIR105, MH19xx, MH2101) |
 | [Microsoft](#microsoft) | 2 | Xbox 360 1BL (Loki, Vejle) |
 | [NXP](#nxp) | 3 | i.MX 6 / 8M / RT1060 |
-| [Qualcomm](#qualcomm) | 54 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs and an MDM9607 Hexagon modem ROM |
+| [Qualcomm](#qualcomm) | 55 | MSM, APQ, MDM, SDM and SM PBLs from early-2000s basebands up to SM8975, plus TME ROMs and an MDM9607 Hexagon modem ROM |
 | [Rockchip](#rockchip) | 2 | RK3288, RK3399 |
 | [Samsung](#samsung) | 19 | Exynos 4210 through Exynos 2200, plus six eMMC controller ROMs |
 | [Socionext](#socionext) | 1 | UniPhier PXS3 |
@@ -285,6 +285,7 @@ where available) and the top level for everything else.
 | `msm8939.bootrom.bin` | 98277 B | `0x00100000` | — | — | [mxpro1996](https://github.com/mxpro1996) ([#41](https://github.com/Zenofex/SoC-BootROMs/pull/41)) |
 | `msm8953.bootrom.bin` | 98226 B | — | Xiaomi Redmi Note 4X | — | [RoUt204](https://github.com/RoUt204) ([#53](https://github.com/Zenofex/SoC-BootROMs/pull/53)) |
 | `msm8992.bootrom.bin` | 128 KiB | `0xFC010000` | BlackBerry PRIV | RPM bug giving code execution on the main SoC by overwriting the vector table | [BotchedRPR](https://github.com/BotchedRPR) ([#20](https://github.com/Zenofex/SoC-BootROMs/pull/20)) |
+| `msm8998.bootrom.bin` | 168 KiB | `0x00300000` | Oculus Quest 1 | Snapdragon 835 apps PBL. Read at EL3 after escalating from the running Linux kernel. Partial: `0x32A000`–`0x33BFFF` was blocked by XPU memory protection (possibly the modem PBL) | [Henry1887](https://github.com/Henry1887) ([#80](https://github.com/Zenofex/SoC-BootROMs/pull/80)) |
 
 **`sm/`** (contributed by [LittlenineEnnea](https://github.com/LittlenineEnnea)
 in [#48](https://github.com/Zenofex/SoC-BootROMs/pull/48),
@@ -419,6 +420,9 @@ cross-referencing.
   and `megahunt/air105.bootrom.bin` (131071 B). The final byte was probably
   lost by the dump tool. The images end in padding, so the code itself is
   likely complete.
+- **`qualcomm/msm/msm8998.bootrom.bin` is partial.** It covers `0x300000`–`0x329FFF`
+  (the apps PBL). The range `0x32A000`–`0x33BFFF` could not be read because of XPU
+  memory protection, so anything located there is missing.
 - **Qualcomm MSM89xx / SDM439 / QM215 PBLs** are 98226 or 98277 bytes rather
   than 96 KiB. The trailing region is zero padding, so the dump tool probably
   just stopped early.
